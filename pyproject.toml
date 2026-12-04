@@ -42,7 +42,7 @@ dev = [
   "ruff==0.17.6",
   "ty==1.1.0",
 ]
-docs = ["mkdocs==1.6.1", "mkdocs-material==9.8.0", "mike==2.2.0"]
+docs = ["mkdocs==1.6.1", "mkdocs-material==9.8.2", "mike==2.2.0"]
 
 [build-system]
 requires = ["hatchling>=1.32.0"]
