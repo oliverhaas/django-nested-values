@@ -22,7 +22,7 @@ from django.db.models import (
     QuerySet,
 )
 from django.db.models.constants import LOOKUP_SEP
-from django.db.models.fields.related_descriptors import _filter_prefetch_queryset  # type: ignore[attr-defined]  # ty: ignore[unresolved-import]
+from django.db.models.fields.related_descriptors import _filter_prefetch_queryset  # type: ignore[attr-defined]  # ty: ignore[missing-module-member]
 from django.db.models.query import normalize_prefetch_lookups
 
 from django_nested_values.rows import NestedValuesIterable, Row, load_columns
@@ -188,9 +188,9 @@ def _prepare(*, querysets: _Querysets, default: QuerySet[Any, Any], db: str) -> 
         msg = "querysets argument of get_prefetch_querysets() should have a length of 1."
         raise ValueError(msg)
     queryset = querysets[0] if querysets else default
-    lookups = [copy.copy(lookup) for lookup in queryset._prefetch_related_lookups]  # type: ignore[attr-defined]  # ty: ignore[unresolved-attribute]
-    queryset = queryset.using(queryset._db or db)  # type: ignore[attr-defined]  # ty: ignore[unresolved-attribute]
-    queryset._prefetch_related_lookups = ()  # type: ignore[attr-defined]  # ty: ignore[unresolved-attribute]
+    lookups = [copy.copy(lookup) for lookup in queryset._prefetch_related_lookups]  # type: ignore[attr-defined]  # ty: ignore[missing-attribute]
+    queryset = queryset.using(queryset._db or db)  # type: ignore[attr-defined]  # ty: ignore[missing-attribute]
+    queryset._prefetch_related_lookups = ()  # type: ignore[attr-defined]  # ty: ignore[missing-attribute]
     return queryset, lookups
 
 
@@ -303,7 +303,7 @@ def _fetch_many_to_many(*, field: _ManyToManyField, reverse: bool, parents: _Par
     related_rows: list[Row] = []
     row_keys: list[tuple[Any, ...]] = []
     if wanted:
-        queryset = _filter_prefetch_queryset(queryset._next_is_sticky(), query_field_name, wanted)  # type: ignore[attr-defined]  # ty: ignore[unresolved-attribute]
+        queryset = _filter_prefetch_queryset(queryset._next_is_sticky(), query_field_name, wanted)  # type: ignore[attr-defined]  # ty: ignore[missing-attribute]
         qn = connection.ops.quote_name
         join_table = fk.model._meta.db_table
         queryset = queryset.extra(  # noqa: S610  # table and column names come from quote_name(), not from input
@@ -397,7 +397,7 @@ def _fetch_generic_foreign_key(*, field: GenericForeignKey, parents: _Parents) -
             prefetch_related_dicts(
                 rows=rows,
                 model=related_model,
-                lookups=queryset._prefetch_related_lookups,  # type: ignore[attr-defined]  # ty: ignore[unresolved-attribute]
+                lookups=queryset._prefetch_related_lookups,  # type: ignore[attr-defined]  # ty: ignore[missing-attribute]
                 db=queryset.db,
             )
         else:
