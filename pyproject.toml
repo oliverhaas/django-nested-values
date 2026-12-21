@@ -33,14 +33,14 @@ Repository = "https://github.com/oliverhaas/django-nested-values.git"
 [dependency-groups]
 dev = [
   "django-stubs==6.1.3",
-  "mypy==2.4.1",
+  "mypy==2.5.0",
   "pre-commit==4.7.0",
   "pytest==9.2.0",
   "pytest-cov==7.1.0",
   "pytest-django==4.14.0",
   "pytest-xdist==3.8.0",
-  "ruff==0.17.7",
-  "ty==1.4.0",
+  "ruff==0.17.8",
+  "ty==1.5.0",
 ]
 docs = ["mkdocs==1.6.1", "mkdocs-material==9.8.2", "mike==2.2.0"]
 
